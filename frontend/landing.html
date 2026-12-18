@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f3">
+    <meta name="description" content="Keep customer history in context with Support Desk, a customer support triage workspace.">
+    <title>Support Desk · Customer support, with context</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231a5d50'/%3E%3Cpath d='M11 20a9 9 0 0 1 16-6M29 20a9 9 0 0 1-16 6M25 10v5h5M15 30v-5h-5' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/public.css">
+  </head>
+  <body class="public-page">
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Support Desk home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <path d="M11 20a9 9 0 0 1 16-6M29 20a9 9 0 0 1-16 6M25 10v5h5M15 30v-5h-5" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>Support Desk</strong><small>Customer support, with context</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#about">About</a>
+          <a class="nav-login" href="/login">Log in</a>
+          <a class="button button-primary nav-signup" href="/signup">Create account</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="landing-hero">
+          <div class="hero-copy">
+            <p class="eyebrow">CUSTOMER SUPPORT TRIAGE AGENT</p>
+            <h1>Better support starts with <span>remembering the whole story.</span></h1>
+            <p class="hero-intro">
+              Bring customer history, troubleshooting, and outcomes together so
+              support agents can respond with context—not guesswork.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="/signup">Get started <span aria-hidden="true">→</span></a>
+              <a class="button button-secondary" href="/login">Log in</a>
+            </div>
+            <p class="hero-note">Human-reviewed suggestions. Your team stays in control.</p>
+          </div>
+          <div class="hero-visual" aria-label="Illustration of connected support context">
+            <div class="visual-orbit orbit-one"></div>
+            <div class="visual-orbit orbit-two"></div>
+            <div class="visual-center" aria-hidden="true">
+              <svg viewBox="0 0 40 40" focusable="false">
+                <path d="M11 20a9 9 0 0 1 16-6M29 20a9 9 0 0 1-16 6M25 10v5h5M15 30v-5h-5" />
+              </svg>
+            </div>
+            <div class="visual-card visual-ticket">
+              <span class="visual-card-icon" aria-hidden="true">▤</span>
+              <span><strong>Ticket history</strong><small>Issues · steps · outcomes</small></span>
+            </div>
+            <div class="visual-card visual-memory">
+              <span class="visual-card-icon" aria-hidden="true">◉</span>
+              <span><strong>Customer memory</strong><small>Relevant context, recalled</small></span>
+            </div>
+            <div class="visual-card visual-triage">
+              <span class="visual-card-icon" aria-hidden="true">✦</span>
+              <span><strong>Triage preview</strong><small>Suggestions for review</small></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="workflow-section" id="how-it-works" aria-labelledby="workflow-title">
+          <div class="section-intro">
+            <p class="eyebrow">ONE CUSTOMER AT A TIME</p>
+            <h2 id="workflow-title">History, memory, and triage—working together.</h2>
+            <p>Keep durable records, useful recall, and agent judgment in the same workflow.</p>
+          </div>
+          <div class="workflow-grid">
+            <article class="workflow-card">
+              <span class="workflow-number">01</span>
+              <h3>Keep the record</h3>
+              <p>Customer profiles and complete support tickets are stored in MySQL for a reliable history.</p>
+            </article>
+            <article class="workflow-card">
+              <span class="workflow-number">02</span>
+              <h3>Recall what matters</h3>
+              <p>Hindsight Cloud keeps customer-scoped memory available across support conversations.</p>
+            </article>
+            <article class="workflow-card">
+              <span class="workflow-number">03</span>
+              <h3>Review the next step</h3>
+              <p>Rule-based triage surfaces relevant context and suggestions for a support agent to review.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="demo-title">
+          <div class="demo-copy">
+            <p class="eyebrow">FICTIONAL SAMPLE · NOT A LIVE CUSTOMER</p>
+            <h2 id="demo-title">See the context behind a support issue.</h2>
+            <p>This sample shows how prior history can help an agent ask better questions before recommending a fix.</p>
+          </div>
+          <article class="sample-card" aria-label="Fictional support example">
+            <div class="sample-customer">
+              <span class="sample-avatar" aria-hidden="true">JD</span>
+              <span><strong>Jordan Demo</strong><small>Example customer · Alpine Sample Co.</small></span>
+              <span class="sample-tag">FICTIONAL</span>
+            </div>
+            <div class="sample-context">
+              <p class="sample-label">RECORDED MEMORY</p>
+              <p>“A previous large upload timed out; a smaller test completed. The outcome of the retry was not confirmed.”</p>
+            </div>
+            <div class="sample-ticket">
+              <span class="sample-status">OPEN</span>
+              <span><strong>Monthly archive upload times out</strong><small>Sample ticket · 18 MB file completes</small></span>
+            </div>
+            <p class="sample-caveat">Recorded notes are context, not verified facts. Triage remains advisory.</p>
+          </article>
+        </section>
+
+        <section class="about-section" id="about" aria-labelledby="about-title">
+          <div class="about-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <path d="M11 20a9 9 0 0 1 16-6M29 20a9 9 0 0 1-16 6M25 10v5h5M15 30v-5h-5" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">ABOUT THIS PROJECT</p>
+            <h2 id="about-title">A practical support-desk prototype.</h2>
+            <p>
+              Support Desk is a hackathon project exploring how durable ticket
+              records and customer-scoped memory can help human agents work
+              with better context. It uses Flask, MySQL, and Hindsight Cloud;
+              triage suggestions are rule-based and never take action for you.
+            </p>
+          </div>
+          <a class="button button-secondary" href="/signup">Try the workspace</a>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a class="brand footer-brand" href="/" aria-label="Support Desk home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <path d="M11 20a9 9 0 0 1 16-6M29 20a9 9 0 0 1-16 6M25 10v5h5M15 30v-5h-5" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>Support Desk</strong></span>
+        </a>
+        <span>Support agents stay in control of every decision.</span>
+        <span>© <span data-current-year></span> Customer Support Triage Agent. All rights reserved.</span>
+      </footer>
+    </div>
+    <script src="/js/account.js" defer></script>
+  </body>
+</html>

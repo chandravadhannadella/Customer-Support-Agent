@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f6f5">
+    <meta name="description" content="Customer Support Triage Agent — customer context, support history, and actionable triage in one workspace.">
+    <title>Support Desk · Customer Support Triage Agent</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231a5d50'/%3E%3Cpath d='M11 20a9 9 0 0 1 16-6M29 20a9 9 0 0 1-16 6M25 10v5h5M15 30v-5h-5' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar">
+        <a class="brand" href="/dashboard" aria-label="Support Desk dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <path d="M11 20a9 9 0 0 1 16-6M29 20a9 9 0 0 1-16 6M25 10v5h5M15 30v-5h-5" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>Support Desk</strong><small>Customer Support Triage Agent</small></span>
+        </a>
+        <div class="topbar-actions">
+          <button class="button button-secondary" id="open-customer-dialog" type="button">
+            <span aria-hidden="true">＋</span> Add customer
+          </button>
+          <button class="button button-primary" id="open-ticket-dialog" type="button">
+            <span aria-hidden="true">＋</span> New ticket
+          </button>
+          <label class="topbar-search">
+            <span aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Search customers</span>
+            <input id="global-search" type="search" placeholder="Search customers">
+          </label>
+          <div class="profile-control" id="profile-control" hidden>
+            <button class="profile-trigger" id="profile-trigger" type="button"
+              aria-label="Account options" aria-expanded="false" aria-controls="profile-menu">
+              <img id="profile-avatar" alt="" hidden>
+              <span class="profile-initials" id="profile-initials" aria-hidden="true">?</span>
+              <span class="profile-trigger-label">Account</span>
+              <span class="profile-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="profile-menu" id="profile-menu" role="group" aria-labelledby="profile-email" hidden>
+              <p class="profile-menu-label">Signed in as</p>
+              <p class="profile-menu-email" id="profile-email"></p>
+              <p class="profile-menu-error" id="profile-menu-error" role="alert" hidden></p>
+              <button class="profile-menu-action" id="change-avatar" type="button">Change avatar</button>
+              <button class="profile-menu-action profile-logout" id="log-out" type="button">Log out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <span>Support Operations</span>
+        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+        <span>Customers</span>
+        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" id="breadcrumb-customer-name" aria-current="location">All customers</span>
+      </nav>
+
+      <section class="workspace" aria-label="Customer support workspace">
+        <aside class="customer-panel" aria-labelledby="customers-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR DIRECTORY</p>
+              <h2 id="customers-heading">Customers</h2>
+            </div>
+            <span class="count-badge" id="customer-count">—</span>
+          </div>
+          <label class="search-box">
+            <span class="visually-hidden">Search customers</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="customer-search" type="search" placeholder="Search customers">
+          </label>
+          <div class="customer-list" id="customer-list" aria-live="polite">
+            <p class="loading-state">Loading customer directory…</p>
+          </div>
+        </aside>
+
+        <section class="detail-panel" id="customer-detail" aria-live="polite">
+          <div class="empty-state" id="empty-state">
+            <span class="empty-icon" aria-hidden="true">◎</span>
+            <h2>Select a customer</h2>
+            <p>Choose someone from your directory to view their profile and support tickets.</p>
+            <button class="button button-secondary" id="empty-add-customer" type="button">Add your first customer</button>
+          </div>
+          <div class="loading-state" id="detail-loading" hidden>Loading customer details…</div>
+          <div class="error-state" id="detail-error" role="alert" hidden></div>
+          <div id="customer-content" hidden>
+            <header class="customer-profile" id="customer-profile"></header>
+            <section class="memory-section" aria-labelledby="memory-heading">
+              <div class="section-heading">
+                <div class="memory-title">
+                  <p class="eyebrow">PERSISTENT CUSTOMER CONTEXT</p>
+                  <h2 id="memory-heading">Hindsight memories</h2>
+                  <p class="memory-count" id="memory-count" aria-live="polite"></p>
+                </div>
+                <div class="memory-actions">
+                  <button class="button button-secondary button-small" id="retry-memory-sync" type="button">
+                    Retry pending
+                  </button>
+                  <button class="button button-secondary button-small" id="refresh-memories" type="button">
+                    Refresh
+                  </button>
+                </div>
+              </div>
+              <p class="memory-source-note">
+                Retrieved only from this customer's Hindsight memory scope.
+              </p>
+              <p class="memory-sync-note" id="memory-sync-note" role="status" hidden></p>
+              <div class="loading-state" id="memory-loading" hidden>Loading remembered context…</div>
+              <div class="error-state" id="memory-error" role="alert" hidden></div>
+              <p class="list-message" id="memory-empty" hidden>No memories returned yet. Ticket notes appear here after they sync to Hindsight.</p>
+              <div class="memory-list" id="memory-list" aria-live="polite"></div>
+              <button class="button button-secondary button-small memory-toggle" id="memory-toggle" type="button" hidden>View more</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="ticket-panel" aria-labelledby="tickets-heading">
+          <div class="section-heading ticket-panel-heading">
+            <div>
+              <p class="eyebrow">STRUCTURED RECORDS · MYSQL</p>
+              <h2 id="tickets-heading">Tickets <span class="ticket-count" id="ticket-count">0</span></h2>
+            </div>
+            <button class="button button-secondary button-small" id="open-ticket-form" type="button">＋ Add ticket</button>
+          </div>
+          <div class="ticket-list" id="ticket-list" aria-live="polite">
+            <p class="list-message">Select a customer to view tickets.</p>
+          </div>
+          <section class="saved-triage" aria-labelledby="saved-triage-heading">
+            <div class="saved-triage-heading">
+              <div>
+                <p class="eyebrow">ADVISORY · NO ACTIONS TAKEN</p>
+                <h3 id="saved-triage-heading">Ticket triage</h3>
+              </div>
+            </div>
+            <label class="field">
+              <span>Review a saved ticket</span>
+              <select id="triage-ticket" disabled>
+                <option value="">Select a customer first</option>
+              </select>
+            </label>
+            <button class="button button-secondary button-small saved-triage-button" id="preview-saved-triage" type="button" disabled>
+              Preview triage
+            </button>
+            <p class="field-hint" id="saved-triage-help">Choose a saved ticket to review its customer context and similar history.</p>
+            <section class="triage-panel saved-triage-result" id="saved-triage-panel" aria-live="polite" hidden>
+              <p class="loading-state" id="saved-triage-loading" hidden>Reviewing customer context and ticket history…</p>
+              <p class="error-state" id="saved-triage-error" role="alert" hidden></p>
+              <div id="saved-triage-result" hidden></div>
+            </section>
+          </section>
+        </section>
+      </section>
+      <footer class="page-footer">
+        <span>Customer, ticket, and memory context</span>
+        <span>Rule-based triage previews are advisory only.</span>
+        <span>© <span id="copyright-year"></span> Customer Support Triage Agent. All rights reserved.</span>
+      </footer>
+    </main>
+
+    <dialog class="modal" id="customer-dialog" aria-labelledby="customer-dialog-title">
+      <form class="modal-content" id="customer-form">
+        <div class="form-heading">
+          <div>
+            <p class="eyebrow">CUSTOMER DIRECTORY</p>
+            <h2 id="customer-dialog-title">Add a customer</h2>
+          </div>
+          <button class="icon-button" id="close-customer-dialog" type="button" aria-label="Close customer form">×</button>
+        </div>
+        <div class="form-grid">
+          <label class="field field-wide">
+            <span>Name <span class="required-mark">*</span></span>
+            <input name="name" required maxlength="150" autocomplete="name" placeholder="Customer name">
+          </label>
+          <label class="field field-wide">
+            <span>Email <span class="required-mark">*</span></span>
+            <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com">
+          </label>
+          <label class="field field-wide">
+            <span>Company</span>
+            <input name="company" maxlength="200" autocomplete="organization" placeholder="Company name">
+          </label>
+          <label class="field field-wide">
+            <span>Technical environment</span>
+            <textarea name="technical_environment" maxlength="10000" rows="3" placeholder="For example, AWS and Python 3.11"></textarea>
+          </label>
+        </div>
+        <p class="form-error" id="customer-form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="button button-secondary" id="cancel-customer-dialog" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save customer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal ticket-modal" id="new-ticket-dialog" aria-labelledby="new-ticket-dialog-title">
+      <form class="modal-content" id="ticket-form">
+        <div class="form-heading">
+          <div>
+            <p class="eyebrow">NEW SUPPORT REQUEST</p>
+            <h2 id="new-ticket-dialog-title">Create a ticket</h2>
+          </div>
+          <button class="icon-button" id="close-ticket-form" type="button" aria-label="Close new ticket form">×</button>
+        </div>
+        <div class="form-grid">
+          <label class="field field-wide">
+            <span>Customer <span class="required-mark" aria-hidden="true">*</span></span>
+            <select name="ticket_customer" id="ticket-customer" required aria-label="Customer">
+              <option value="">Select a customer</option>
+            </select>
+          </label>
+          <p class="field-help field-wide" id="ticket-customer-help" hidden>
+            Add a customer before creating a ticket.
+            <button class="text-button" id="ticket-add-customer" type="button">Add customer</button>
+          </p>
+          <label class="field field-wide">
+            <span>Subject <span class="required-mark" aria-hidden="true">*</span></span>
+            <input name="subject" required maxlength="255" placeholder="Briefly describe the issue">
+          </label>
+          <label class="field">
+            <span>Product or service</span>
+            <input name="product_or_service" maxlength="200" placeholder="Product name">
+          </label>
+          <label class="field">
+            <span>Priority</span>
+            <select name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <select name="status">
+              <option value="open" selected>Open</option>
+              <option value="in_progress">In progress</option>
+              <option value="resolved">Resolved</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span>Issue description <span class="required-mark" aria-hidden="true">*</span></span>
+            <textarea name="issue_description" required maxlength="10000" rows="3" placeholder="What is happening?"></textarea>
+          </label>
+          <label class="field field-wide">
+            <span>Environment details</span>
+            <textarea name="environment_details" maxlength="10000" rows="2" placeholder="Relevant versions, platform, or setup"></textarea>
+          </label>
+          <label class="field field-wide">
+            <span>Troubleshooting steps attempted</span>
+            <textarea name="troubleshooting_steps" maxlength="10000" rows="2" placeholder="Steps already tried"></textarea>
+          </label>
+          <label class="field field-wide">
+            <span>Resolution or outcome</span>
+            <textarea name="resolution" maxlength="10000" rows="2" placeholder="Leave blank if unresolved"></textarea>
+          </label>
+        </div>
+        <p class="form-error" id="ticket-form-error" role="alert" hidden></p>
+        <section class="triage-panel" id="triage-panel" aria-live="polite" hidden>
+          <p class="loading-state" id="triage-loading" hidden>Reviewing customer context and ticket history…</p>
+          <p class="error-state" id="triage-error" role="alert" hidden></p>
+          <div id="triage-result" hidden></div>
+        </section>
+        <div class="form-actions">
+          <button class="button button-secondary" id="cancel-ticket-form" type="button">Cancel</button>
+          <button class="button button-secondary" id="preview-triage" type="button">Preview triage</button>
+          <button class="button button-primary" type="submit">Save ticket</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal ticket-modal" id="ticket-dialog" aria-labelledby="ticket-dialog-title">
+      <div class="modal-content">
+        <div class="form-heading">
+          <div>
+            <p class="eyebrow">TICKET DETAILS</p>
+            <h2 id="ticket-dialog-title">Ticket</h2>
+          </div>
+          <button class="icon-button" id="close-ticket-dialog" type="button" aria-label="Close ticket details">×</button>
+        </div>
+        <div id="ticket-detail-content"></div>
+      </div>
+    </dialog>
+
+    <dialog class="modal avatar-modal" id="avatar-dialog" aria-labelledby="avatar-dialog-title">
+      <form class="modal-content" id="avatar-form">
+        <div class="form-heading">
+          <div>
+            <p class="eyebrow">ACCOUNT PROFILE</p>
+            <h2 id="avatar-dialog-title">Choose your avatar</h2>
+          </div>
+          <button class="icon-button" id="close-avatar-dialog" type="button" aria-label="Close avatar selection">×</button>
+        </div>
+        <fieldset class="avatar-fieldset">
+          <legend>Available profile avatars</legend>
+          <div class="avatar-options" id="profile-avatar-options" role="radiogroup" aria-label="Profile avatar choices"></div>
+          <p class="field-hint" id="profile-avatar-message" hidden></p>
+        </fieldset>
+        <p class="form-error" id="avatar-form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="button button-secondary" id="cancel-avatar-dialog" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save avatar</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f3">
+    <title>Create an account · Support Desk</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231a5d50'/%3E%3Cpath d='M11 20a9 9 0 0 1 16-6M29 20a9 9 0 0 1-16 6M25 10v5h5M15 30v-5h-5' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/public.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/account.js" defer></script>
+  </head>
+  <body class="public-page">
+    <div class="auth-shell auth-shell-wide">
+      <header class="site-header auth-header">
+        <a class="brand" href="/" aria-label="Support Desk home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false"><path d="M11 20a9 9 0 0 1 16-6M29 20a9 9 0 0 1-16 6M25 10v5h5M15 30v-5h-5" /></svg>
+          </span>
+          <span class="brand-copy"><strong>Support Desk</strong><small>Customer support, with context</small></span>
+        </a>
+        <a class="text-link" href="/">Back to home</a>
+      </header>
+      <main class="auth-layout signup-layout">
+        <section class="auth-aside">
+          <p class="eyebrow">START WITH CONTEXT</p>
+          <h1>A clearer view of every customer conversation.</h1>
+          <p>Create your account to organize support records, use customer-scoped memory, and review triage suggestions.</p>
+          <div class="auth-aside-note"><span aria-hidden="true">◎</span> Your customer records are private to your account.</div>
+        </section>
+        <section class="auth-card signup-card" aria-labelledby="signup-title">
+          <div class="auth-card-heading">
+            <p class="eyebrow">SET UP YOUR WORKSPACE</p>
+            <h2 id="signup-title">Create an account</h2>
+            <p>Your profile is ready in just a few steps.</p>
+          </div>
+          <form id="signup-form">
+            <label class="field">
+              <span>Email <span class="required-mark" aria-hidden="true">*</span></span>
+              <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label class="field">
+              <span>Password <span class="required-mark" aria-hidden="true">*</span></span>
+              <input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="password-hint" placeholder="At least 12 characters">
+              <small class="field-hint" id="password-hint">Use at least 12 characters.</small>
+            </label>
+            <label class="field">
+              <span>Confirm password <span class="required-mark" aria-hidden="true">*</span></span>
+              <input name="confirm_password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="Re-enter your password">
+            </label>
+            <fieldset class="avatar-fieldset">
+              <legend>Choose a profile avatar <span class="required-mark" id="signup-avatar-required" aria-hidden="true">*</span></legend>
+              <p class="field-hint" id="signup-avatar-hint">Select an image for your account.</p>
+              <div class="avatar-options" id="signup-avatar-options" role="radiogroup" aria-label="Profile avatar choices"></div>
+              <p class="field-hint" id="signup-avatar-message" hidden></p>
+            </fieldset>
+            <p class="form-error auth-error" id="signup-error" role="alert" hidden></p>
+            <button class="button button-primary auth-submit" type="submit">Create account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+        </section>
+      </main>
+      <footer class="auth-footer">© <span data-current-year></span> Customer Support Triage Agent. All rights reserved.</footer>
+    </div>
+  </body>
+</html>
