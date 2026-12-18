@@ -6,7 +6,7 @@
 The Customer Support Triage Agent helps support teams continue conversations with context. It keeps customer and ticket records in MySQL, uses **Hindsight Cloud** to retain and recall customer-specific memories, and presents advisory triage suggestions for a human agent to review.
 
 <!-- Add or replace these screenshots in docs/images/ -->
-![Customer support dashboard](https://raw.githubusercontent.com/chandravadhannadella/Customer_Support_Agent/main/docs/Images/Landingpage1.png)
+(https://raw.githubusercontent.com/chandravadhannadella/Customer_Support_Agent/main/docs/Images/Landingpage1.png)
 
 ## At a glance
 
