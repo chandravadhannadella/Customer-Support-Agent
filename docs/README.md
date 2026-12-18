@@ -1,117 +1,198 @@
+<h1 align="center">Customer Support Triage Agent</h1>
+
+<p align="center">
+  <strong>Every customer, in context.</strong><br>
+  Customer history, persistent memory, and thoughtful ticket triage in one workspace.
+</p>
+
+<p align="center">
+  A support dashboard that combines MySQL ticket records with Hindsight Cloud memory
+  to help agents review relevant customer context before responding.
+</p>
+
+<p align="center">
+  <a href="https://github.com/chandravadhannadella/Customer_Support_Agent">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github" alt="GitHub repository">
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10 or newer">
+  <img src="https://img.shields.io/badge/Backend-Flask-000000?logo=flask" alt="Flask backend">
+  <img src="https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white" alt="MySQL database">
+  <img src="https://img.shields.io/badge/Memory-Hindsight%20Cloud-176B5B" alt="Hindsight Cloud memory">
+  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-E34F26" alt="HTML, CSS, and JavaScript frontend">
+</p>
+
+<p align="center">
+  <a href="#preview">Preview</a> •
+  <a href="#features">Features</a> •
+  <a href="#how-it-works">How It Works</a> •
+  <a href="#getting-started">Getting Started</a> •
+  <a href="#technology">Technology</a> •
+  <a href="#project-structure">Project Structure</a>
+</p>
+
+<hr>
+
+> **Hackathon prototype:** Ticket triage is rule-based and advisory. Support agents review suggestions and decide what to do next.
+
 # Customer Support Triage Agent
 
-> **Every customer, in context.**  
-> A support workspace that brings customer history, persistent memory, and ticket triage together.
+<p align="center">
+  <img src="https://github.com/chandravadhannadella/Customer-Support-Agent/blob/main/docs/Images/Landingpage1.png?raw=true" alt="Customer Support Triage Agent landing page" width="100%">
+</p>
+<br>
 
-The Customer Support Triage Agent helps support teams continue conversations with context. It keeps customer and ticket records in MySQL, uses **Hindsight Cloud** to retain and recall customer-specific memories, and presents advisory triage suggestions for a human agent to review.
+<p align="center">
+  <img src="https://github.com/chandravadhannadella/Customer-Support-Agent/blob/main/docs/Images/Landingpage1.png?raw=true" alt="Customer Support Triage Agent dashboard" width="100%">
+</p>
 
-<!-- Add or replace these screenshots in docs/images/ -->
-(https://raw.githubusercontent.com/chandravadhannadella/Customer_Support_Agent/main/docs/Images/Landingpage1.png)
+<p align="center">
+  <strong>Every customer, in context.</strong><br>
+  Customer history, persistent memory, and ticket triage in one support workspace.
+</p>
+<br>
 
-## At a glance
+## Landing page
 
-- **Customer and ticket records:** MySQL
-- **Persistent customer memory:** Hindsight Cloud
-- **Backend:** Python and Flask
-- **Frontend:** HTML, CSS, and vanilla JavaScript
-- **Triage:** Rule-based and advisory
-- **Authentication:** Account signup and login with password hashing
+The landing page introduces the project and explains how it helps support agents continue customer conversations with context. It includes an overview of the workflow, a fictional demo example, and links to sign in or create an account.
 
-## Why Hindsight?
+## About this project
 
-A ticketing database stores complete records. But during a new support conversation, an agent needs to find the parts of that history that matter: the customer’s environment, earlier symptoms, troubleshooting already attempted, and whether a previous solution worked.
+Customers often have to repeat their environment, symptoms, and troubleshooting history whenever they contact support. This project explores how persistent, customer-scoped memory can help support agents find useful context sooner.
 
-**Hindsight provides the persistent memory layer.** The application retains useful ticket context in Hindsight Cloud and recalls relevant memories for the same customer during support and triage. This helps the agent start with useful context instead of asking the customer to repeat their entire history.
+The Customer Support Triage Agent stores customer and ticket records in MySQL, uses Hindsight Cloud to retain and recall relevant support memories, and presents advisory triage suggestions for an agent to review.
 
-The two storage systems have different roles:
+This is a hackathon prototype. Triage is rule-based, and support agents remain responsible for reviewing suggestions and deciding what to do next. The project is not an official Microsoft product and is not endorsed by Microsoft.
 
-| System | Role |
-| --- | --- |
-| **MySQL** | Source of truth for user accounts, customers, and full ticket records |
-| **Hindsight Cloud** | Customer-scoped memory used to retain and recall relevant support context |
+## Login and signup
 
-Each customer’s memory is isolated using an account-and-customer-specific Hindsight bank. Full ticket records remain in MySQL.
+<p align="center">
+  <img src="https://github.com/chandravadhannadella/Customer-Support-Agent/blob/main/docs/Images/Createanaccount.png?raw=true" alt="Customer Support Triage Agent dashboard" width="100%">
+</p>
+<br>
+<p align="center">
+  <img src="https://github.com/chandravadhannadella/Customer-Support-Agent/blob/main/docs/Images/Loginpage.png?raw=true" alt="Customer Support Triage Agent dashboard" width="100%">
+</p>
+<br>
 
-<!-- Suggested image: docs/images/hindsight-memory-flow.png -->
-![Hindsight memory flow](docs/images/hindsight-memory-flow.png)
+Users can create an account or log in to access the dashboard. Passwords are stored as scrypt hashes. Customer records, tickets, triage requests, and Hindsight memories are scoped to the signed-in account. Users can choose a profile avatar from the project’s PNG collection.
 
-### Memory workflow
+Place avatar PNG files in:
 
-1. A support agent saves a ticket.
-2. The ticket is committed to MySQL first.
-3. The application sends useful support context to the customer’s Hindsight Cloud memory bank.
-4. When the agent views that customer or previews triage, the application recalls relevant memories from that same bank.
-5. The agent reviews the recorded context and advisory suggestions.
+```text
+frontend/assets/profile-icons/
+```
 
-If Hindsight is unavailable, the ticket remains in MySQL and its memory sync can be retried. The app distinguishes saved ticket data from successfully synced memory.
+The app uses images found in that folder. If none are available, the profile uses initials.
 
-## Features
+## Dashboard
 
-- Account signup, login, and logout
-- Passwords stored as scrypt hashes
-- Profile avatar selection from local PNG files
-- Account-scoped customer records and tickets
-- Customer profiles with technical environment details
-- Ticket history with status, priority, troubleshooting, and outcome
-- Hindsight Cloud memory retain, recall, refresh, and retry
-- Customer-specific memory banks scoped to the account
-- Ticket triage based on recorded history and recalled memory
-- Human-reviewed, rule-based triage suggestions
-- Responsive dashboard with customer, memory, and ticket views
+<p align="center">
+  <img src="https://github.com/chandravadhannadella/Customer-Support-Agent/blob/main/docs/Images/Dashboard1.png?raw=true" alt="Customer Support Triage Agent dashboard" width="100%">
+</p>
 
-<!-- Suggested image: docs/images/customer-profile.png -->
-![Customer profile and ticket history](docs/images/customer-profile.png)
+The dashboard brings together:
 
-<!-- Suggested image: docs/images/triage-preview.png -->
-![Advisory triage preview](docs/images/triage-preview.png)
+- **Customer directory:** Search and select a customer belonging to the signed-in account.
+- **Customer profile:** Review their contact details and technical environment.
+- **Hindsight memories:** View context recalled for that customer, refresh results, and check ticket memory sync.
+- **Tickets:** Review that customer’s saved ticket history, statuses, priorities, and outcomes.
+- **Ticket triage:** Preview an advisory summary based on the new issue, recorded ticket history, and available Hindsight memories.
 
-## How triage works
+The dashboard uses real application data. When a customer has no tickets or memories, it shows an empty state instead of sample records.
 
-Triage combines the new issue with relevant MySQL ticket history and Hindsight memories. It can surface recorded environment details, similar tickets, troubleshooting already attempted, questions to ask, and possible next steps.
+## How the project works
 
-Triage is **rule-based in this version**. Hindsight Cloud supplies memory operations; it does not generate the triage recommendations. Suggestions are advisory, and the support agent remains responsible for deciding what to do. Previewing triage does not create a ticket or send a customer response.
+1. A user signs in and selects a customer.
+2. The dashboard loads that customer’s profile and ticket records from MySQL.
+3. When the agent saves a ticket, the ticket is stored in MySQL first.
+4. The application sends useful support context to the customer’s Hindsight Cloud memory bank.
+5. When the agent refreshes memories or previews triage, the app recalls context from that same customer-specific bank.
+6. The triage preview combines available memories with MySQL ticket history and displays advisory next steps for human review.
 
-## Technology
+If a Hindsight sync fails, the ticket remains saved in MySQL and can be retried. A configuration status alone does not confirm a successful Hindsight connection; check the sync result and recalled memories.
 
-| Layer | Technology |
+## Hindsight Cloud
+
+**Hindsight is the project’s persistent memory layer.** It helps the application retain and recall useful context across support interactions, such as the customer’s environment, prior issues, troubleshooting attempts, and recorded outcomes.
+
+MySQL remains the source of truth for customer profiles and complete ticket records. Hindsight stores and recalls customer-scoped memory used to provide context during later support work.
+
+Each memory bank is scoped to the signed-in account and customer. This prevents the app from intentionally using another customer’s memory when retrieving context.
+
+The application uses the Hindsight Cloud **memory API** for retain and recall. It does not use the hosted model inference endpoint for ticket triage. Triage is rule-based in this version; Hindsight provides memory, not generated recommendations.
+
+Configure Hindsight Cloud in the project-root `.env` file:
+
+```env
+HINDSIGHT_API_URL=https://api.hindsight.ai
+HINDSIGHT_API_KEY=your_hindsight_cloud_memory_api_key
+HINDSIGHT_TIMEOUT_SECONDS=60
+```
+
+Keep the API key private. Do not commit `.env`, include its contents in screenshots, or paste the key into chat. The project’s health endpoint reports whether settings are present, but does not by itself verify a successful Cloud API request.
+
+<h2 align="center">Project Architecture</h2>
+
+<table>
+  <tr>
+    <th colspan="3" align="center">CUSTOMER SUPPORT TRIAGE AGENT</th>
+  </tr>
+  <tr>
+    <td align="center"><strong>Support Agent</strong></td>
+    <td align="center">→</td>
+    <td align="center"><strong>Web Dashboard</strong><br>HTML · CSS · JavaScript</td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center">↓</td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center"><strong>Flask API</strong><br>Authentication · Customer requests · Ticket triage</td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center">↙　　　　　　　　　　　　　↘</td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>MySQL</strong><br>
+      Customer profiles<br>
+      Complete ticket records
+    </td>
+    <td align="center"><strong>Flask connects to both services</strong></td>
+    <td align="center">
+      <strong>Hindsight Cloud</strong><br>
+      Customer-scoped memory<br>
+      Retain · Recall
+    </td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center">
+      MySQL history + Hindsight memories → advisory triage shown to the support agent
+    </td>
+  </tr>
+</table>
+
+## Technology used
+
+| Area | Technology |
 | --- | --- |
 | Frontend | HTML, CSS, vanilla JavaScript |
 | Backend | Python, Flask |
-| Structured database | MySQL |
+| Customer and ticket database | MySQL |
 | Persistent memory | Hindsight Cloud |
-| Python dependencies | Flask, `python-dotenv`, `mysql-connector-python`, `hindsight-client` |
+| Python packages | Flask, `python-dotenv`, `mysql-connector-python`, `hindsight-client` |
 
-## Architecture
-
-```mermaid
-flowchart LR
-    Agent[Support agent]
-    UI[HTML, CSS, JavaScript dashboard]
-    API[Flask API]
-    DB[(MySQL)]
-    H[Hindsight Cloud]
-
-    Agent --> UI
-    UI --> API
-    API --> DB
-    API -->|Retain and recall customer-scoped memory| H
-    DB -->|Customer and ticket history| API
-    H -->|Relevant memories| API
-    API -->|Profile, tickets, and advisory triage| UI
-```
-
-## Getting started
-
-### Requirements
+## Requirements
 
 - Python 3.10 or newer
 - MySQL Server 8.0 or newer
-- A Hindsight Cloud account and an API key with memory-bank access
+- Hindsight Cloud account and API key with memory-bank access
 - Windows PowerShell
 
-### 1. Create a virtual environment
+## Setup and run
 
-Run these commands from the project root:
+Run these steps from the project root.
+
+### 1. Create the Python environment
 
 ```powershell
 py -m venv .venv
@@ -119,32 +200,30 @@ py -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-If PowerShell blocks virtual-environment activation, allow it for the current terminal session:
+If PowerShell prevents activation, allow it for the current terminal session:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 2. Configure environment variables
+### 2. Create `.env`
 
-Create `.env` from the example if it does not already exist:
+Copy the example file if needed:
 
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Edit the project-root `.env` and enter your local MySQL settings, Hindsight Cloud API key, and a random Flask session secret. Keep the real values in `.env`; never commit or share that file.
-
-Generate a session secret locally:
+Generate a random Flask session secret:
 
 ```powershell
 python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-Copy the generated value into `.env` as `FLASK_SECRET_KEY`. It must be at least 32 characters. Keep `.env.example` limited to placeholders.
+Copy the generated value into `.env` as `FLASK_SECRET_KEY`. Keep the secret private; it should be at least 32 characters long.
 
-Example configuration:
+Set the local MySQL and Hindsight Cloud values in `.env`. For local development, use settings similar to:
 
 ```env
 FLASK_HOST=127.0.0.1
@@ -164,21 +243,21 @@ HINDSIGHT_API_KEY=your_hindsight_cloud_memory_api_key
 HINDSIGHT_TIMEOUT_SECONDS=60
 ```
 
-The application loads `.env` from the project root. The Hindsight URL above is the **memory API** endpoint. The hosted model inference URL is for inference requests and should not be used for this application’s memory retain or recall operations.
+Do not commit `.env`. Keep placeholders only in `.env.example`.
 
-### 3. Start MySQL and initialize the schema
+### 3. Initialize the database
 
-Make sure the MySQL server is running. Then initialize the project database and tables:
+Start MySQL Server, then run:
 
 ```powershell
 python -m backend.database.initialize
 ```
 
-The initializer creates the configured database if it is missing and creates required tables with non-destructive operations. It does not drop tables or delete existing rows.
+The initializer creates the configured project database and required tables if they are missing. It uses non-destructive operations and does not drop tables or delete existing rows. The MySQL account needs permission to create the configured database if it does not exist and to read and write the project tables.
 
-The MySQL account needs permission to create the configured database when it does not exist, and to read and write the project tables. If you use a restricted account, an administrator can create the configured schema and grant that account the required database-level permissions.
+Existing customer records that have not been assigned to an account remain unassigned by default. They are not automatically shown to newly registered users. Assign legacy records only after verifying the intended account and ownership in MySQL.
 
-### 4. Run the application
+### 4. Start Flask
 
 ```powershell
 python -m backend.app
@@ -186,68 +265,29 @@ python -m backend.app
 
 Open [http://127.0.0.1:5000](http://127.0.0.1:5000). The API health endpoint is [http://127.0.0.1:5000/api/health](http://127.0.0.1:5000/api/health).
 
-In VS Code, open the project root and use the provided **Customer Support Triage Agent** launch configuration if available. Running `backend/app.py` directly may bypass the package context; use `python -m backend.app` from the project root instead.
-
-## Hindsight Cloud setup
-
-1. Create or sign in to your Hindsight Cloud organization.
-2. Create an API key with access to memory banks.
-3. Set `HINDSIGHT_API_URL` and `HINDSIGHT_API_KEY` in the ignored project-root `.env`.
-4. Restart Flask after changing environment variables.
-5. Create or select a customer, save a ticket, then refresh that customer’s memory section to check the result.
-
-The health endpoint reports whether Hindsight configuration is present; it does **not** verify that an outbound Hindsight Cloud request succeeded. Confirm memory sync through the ticket sync status and the customer’s recalled memory view.
-
-Useful documentation:
-
-- [Hindsight Cloud API integration](https://docs.hindsight.ai/cloud/api-integration/)
-- [Hindsight Cloud cURL examples](https://docs.hindsight.ai/cloud/curl-examples/)
-- [Hindsight Python SDK](https://github.com/hindsightai/hindsight/blob/main/hindsight-docs/docs/sdks/python.mdx)
-- [Hindsight Memory Defense](https://github.com/hindsightai/hindsight/blob/main/hindsight-docs/docs/developer/memory-defense/index.md)
-
-## Accounts, privacy, and existing records
-
-- Each account owns its customer records.
-- Tickets inherit the ownership of their customer.
-- Customer, ticket, triage, retry, and memory operations are scoped to the authenticated account.
-- Passwords are stored as scrypt hashes.
-- Hindsight bank IDs include both the account and customer IDs.
-- `.env` contains local secrets and should remain excluded from Git.
-
-Existing customer rows from before account ownership was added remain unassigned by default. They are not automatically exposed to new accounts. Assign legacy records only after verifying the intended account and customer ownership in MySQL. If legacy ticket memories exist in older customer-only Hindsight banks, the account-scoped application does not query those banks.
-
-For local development, use:
-
-```env
-SESSION_COOKIE_SECURE=false
-```
-
-For a deployment behind HTTPS, set `SESSION_COOKIE_SECURE=true` and use a production-grade secret management approach. Hosting and production deployment are outside the current prototype scope.
-
-## Avatar images
-
-Place PNG profile avatars in:
-
-```text
-frontend/assets/profile-icons/
-```
-
-The application discovers PNG files in that folder and offers them during signup and in the account profile. Use the actual filenames present in the folder; the avatar API accepts only available images. If the folder contains no PNGs, the UI falls back to initials.
+Restart Flask after changing `.env` values. Run the app from the project root so Python loads the application package correctly.
 
 ## Demo flow
 
-1. Start MySQL and run the database initializer.
-2. Configure Hindsight Cloud in `.env`.
-3. Start the Flask application and create or sign in to an account.
-4. Add a customer with an environment such as AWS and a language/runtime version.
-5. Add a fictional support ticket with the issue, attempted troubleshooting, and outcome.
-6. Confirm the ticket is saved in MySQL and its memory sync succeeds.
-7. Refresh Hindsight memories for that customer.
-8. Preview triage for a related issue and review the history, context, and suggestions.
+1. Start MySQL and initialize the database.
+2. Configure the Flask secret and Hindsight Cloud settings in `.env`.
+3. Start the app and create or log in to an account.
+4. Add a customer with a technical environment.
+5. Save a fictional support ticket with the issue, troubleshooting steps, and outcome.
+6. Confirm the ticket is saved and its memory sync succeeds.
+7. Refresh the customer’s Hindsight memories.
+8. Preview triage for a related issue and review the returned context and suggestions.
 
-Use fictional demo records only. Do not present memory recall as successful unless the application shows that the memory was synced and returned.
+Use fictional customer data during presentations. Do not claim that a ticket’s context was remembered unless the sync succeeded and the memory is visible in the customer’s memory view.
 
-## Project documentation
+## Current limitations
+
+- Triage is rule-based and advisory.
+- Hindsight Cloud is used for memory retain and recall, not for generating triage recommendations.
+- The app does not automatically send customer responses or apply triage suggestions.
+- External ticketing integrations and production hosting are not included.
+
+## Project documents
 
 - [Demo walkthrough](docs/demo-walkthrough.md)
 - [Presentation slide outline](presentation/slide-outline.md)
@@ -255,12 +295,6 @@ Use fictional demo records only. Do not present memory recall as successful unle
 - [Judge Q&A](presentation/judge-qa.md)
 - [Architecture and data flow](presentation/architecture.md)
 
-## Current scope and limitations
-
-This project is a hackathon prototype. It includes account authentication, customer and ticket management, Hindsight Cloud memory, and rule-based triage previews.
-
-The current version does not include LLM-generated triage, automatic customer replies, external ticketing integrations, or production hosting. Triage suggestions are advisory and require human review.
-
 ## License
 
-MIT license
+Add the project’s chosen license here before publishing the repository.
